@@ -67,3 +67,29 @@ El pipeline de evaluación (`evaluacion_y_resultados.py` y `graficos_investigaci
 * **Curvas ROC (Receiver Operating Characteristic) y AUC:** Miden la capacidad intrínseca de la red para distinguir entre cada clase frente al resto a diferentes umbrales de decisión probabilística.
 * **Curvas Precision-Recall (PR):** Fundamentales en presencia de desbalanceo de clases. Evalúan el equilibrio entre la precisión (qué proporción de lo clasificado es correcto) y el recall/exhaustividad (qué proporción de los objetos reales se logró detectar).
 * **F1-Score Ponderado:** La media armónica entre Precision y Recall, ofreciendo una métrica consolidada para evaluar el comportamiento robusto del modelo.
+
+---
+
+## 🔁 Reproducibilidad
+
+Para garantizar la **reproducibilidad completa**, se detallan explícitamente los parámetros del modelo, el código y la semilla experimental. Todo el código fuente es de versión libre (open source) en GitHub. Adicionalmente, se incluye el notebook experimental (`src/Experimento_EfficientNetV2.ipynb`).
+
+### Parámetros del Modelo y Configuración:
+* **Semilla Experimental (Seed):** `42` (Garantiza el determinismo en TensorFlow, NumPy, inicialización de pesos, división de datos, augmentation y orden de batches).
+* **Learning Rate (Tasa de Aprendizaje):** 
+  * Fase 1 (Feature Extraction): `0.001` ($10^{-3}$)
+  * Fase 2 (Fine-Tuning): `0.00001` ($10^{-5}$)
+* **Épocas de Entrenamiento:** 
+  * Fase 1: `10` épocas
+  * Fase 2: `25` épocas (Total: 35 épocas)
+* **Función de Activación:** `Swish` en la capa densa intermedia y `Softmax` en la capa de salida de clasificación.
+* **Número de Capas (Top Layers agregadas al backbone):** `6` capas en el bloque de clasificación (Global Average Pooling 2D $\rightarrow$ Batch Normalization $\rightarrow$ Dropout 50\% $\rightarrow$ Dense 256 $\rightarrow$ Batch Normalization $\rightarrow$ Dropout 50\% $\rightarrow$ Dense 12).
+* **Optimizador:** `Adam`
+
+### Librerías Utilizadas y Versiones:
+* `Python` 3.10
+* `TensorFlow` 2.10.0
+* `Scikit-learn` 1.2.2
+* `NumPy` 1.23.5
+* `Matplotlib` 3.7.1
+* `Seaborn` 0.12.2
